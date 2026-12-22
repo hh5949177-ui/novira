@@ -1,1 +1,58 @@
-
+<!doctype html>
+<html lang="id" data-mode="dark" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Komik & Musik</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Komik Musik">
+<style>
+#splash{position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;overflow:hidden;transition:opacity .55s ease,visibility .55s}
+#splash.out{opacity:0;visibility:hidden}
+#splash.out .sp-ic{transform:scale(1.25);filter:blur(6px)}
+.sp-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),rgba(255,255,255,0) 62%);opacity:0;animation:spGlow 2.2s ease-out .15s forwards}
+.sp-ring{position:absolute;width:170px;height:170px;border-radius:38px;border:2px solid rgba(255,255,255,.55);opacity:0;animation:spRing 1.7s cubic-bezier(.2,.7,.2,1) .55s infinite}
+.sp-ring.r2{animation-delay:1.1s}
+.sp-wrap{position:relative;width:168px;height:168px;display:grid;place-items:center}
+.sp-ic{width:168px;height:168px;border-radius:38px;position:relative;z-index:2;opacity:0;transform:scale(.45) rotate(-14deg);animation:spIn .95s cubic-bezier(.2,1.25,.3,1) .1s forwards;box-shadow:0 24px 60px rgba(255,255,255,.1);transition:transform .55s ease,filter .55s ease}
+.sp-wrap::after{content:'';position:absolute;inset:0;z-index:3;border-radius:38px;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;background-position:160% 0;mix-blend-mode:overlay;animation:spShine 1.3s ease .9s forwards;pointer-events:none}
+.sp-name{font:800 1.55rem/1 "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;letter-spacing:.01em;opacity:0;transform:translateY(14px);animation:spUp .7s ease 1s forwards}
+.sp-name i{font-style:normal;opacity:.55;margin:0 .1em}
+.sp-sub{font:600 .72rem/1 "Plus Jakarta Sans",system-ui,sans-serif;color:rgba(255,255,255,.5);letter-spacing:.32em;text-transform:uppercase;margin-top:-14px;opacity:0;animation:spUp .7s ease 1.2s forwards}
+.sp-bar{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 54px);width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;opacity:0;animation:spUp .5s ease 1.3s forwards}
+.sp-bar i{display:block;height:100%;width:40%;border-radius:3px;background:#fff;animation:spBar 1.1s ease-in-out 1.3s infinite}
+@keyframes spIn{60%{opacity:1;transform:scale(1.06) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes spUp{to{opacity:1;transform:none}}
+@keyframes spGlow{40%{opacity:1}100%{opacity:.55;transform:scale(1.1)}}
+@keyframes spRing{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes spShine{to{background-position:-60% 0}}
+@keyframes spBar{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=14">
+</head>
+<body>
+<div id="splash" aria-hidden="true"><div class="sp-glow"></div><div class="sp-wrap"><span class="sp-ring"></span><span class="sp-ring r2"></span><img class="sp-ic" src="icons/icon-512.png" alt=""></div><div class="sp-name">Komik <i>&amp;</i> Musik</div><div class="sp-sub">baca · dengar · tonton</div><div class="sp-bar"><i></i></div></div>
+<script>
+(function(){var t0=Date.now(),done=false,el=function(){return document.getElementById('splash')};
+window.hideSplash=function(){if(done)return;done=true;var w=Math.max(0,2300-(Date.now()-t0));setTimeout(function(){var e=el();if(!e)return;e.classList.add('out');setTimeout(function(){e.remove()},700)},w)};
+setTimeout(window.hideSplash,7000)})();
+</script>
+<div id="bg"></div>
+<main id="view"></main>
+<div id="chrome"></div>
+<nav id="dock" class="glass" aria-label="Navigasi utama"></nav>
+<div id="sheets"></div>
+<div id="toasts"></div>
+<script type="module" src="js/app.js?v=14"></script>
+</body>
+</html>
